@@ -36,14 +36,12 @@ jobs:
       - id: changesets
         uses: changesets/action@v2.1.2
         with:
-          version: pnpm exec changeset version
-          title: Release
-          commit: Release
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+          version-script: pnpm exec changeset version
+          pr-title: Release
+          commit-message: Release
       - id: tag
         name: Tag the release
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs.has-changesets == 'false'
         run: |
           tag="v$(node -p "require('./gateway/package.json').version")"
           if [ "$tag" = v0.0.0 ] || git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then

@@ -58,8 +58,13 @@ jobs:
 
   changeset:
     # Every gateway change needs a changeset; use `pnpm changeset --empty` for
-    # changes that should not be released. The Release pull request is exempt.
-    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+    # changes that should not be released. The Release pull request and
+    # Renovate's dependency updates (which cannot write one, and would never
+    # automerge) are exempt: they ship with the next release.
+    if: >-
+      github.event_name == 'pull_request'
+      && github.head_ref != 'changeset-release/main'
+      && !startsWith(github.head_ref, 'renovate/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
