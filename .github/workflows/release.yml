@@ -158,7 +158,7 @@ jobs:
             org.opencontainers.image.title=Sekisho
             org.opencontainers.image.description=OIDC policy gateway
             org.opencontainers.image.url=https://sekisho.mvd.im
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
