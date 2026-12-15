@@ -1,7 +1,7 @@
 {
   "name": "sekisho-monorepo",
   "private": true,
-  "packageManager": "pnpm@10.34.10",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "pnpm --filter @sekisho/docs dev",
     "build": "pnpm --filter @sekisho/docs build",
