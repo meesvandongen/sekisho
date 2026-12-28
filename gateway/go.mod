@@ -3,7 +3,7 @@ module github.com/meesvandongen/sekisho/gateway
 go 1.26.0
 
 require (
-	cel.dev/cel-go v0.33.4
+	cel.dev/cel-go v0.33.5
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/getkin/kin-openapi v0.154.0
 	go.opentelemetry.io/otel v1.48.0
